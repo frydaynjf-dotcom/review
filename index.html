@@ -465,7 +465,7 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 
   /* ===== الإعدادات ===== */
   var CONFIG = {
-    APPS_SCRIPT_URL: '__APPS_SCRIPT_URL__',
+    APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbz4GzACu4IiZFknoixGaiCQ-x_x2YWVkgb9h7SeAbq_79zaMVC3xIpDsXtyPiS26Xtc/exec',
     THANKS_MS: 6000,      // مدة شاشة الشكر
     IDLE_MS: 180000       // تفريغ الاستمارة تلقائياً بعد 3 دقائق خمول
   };
@@ -1085,11 +1085,11 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
     var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
     return fetch(CONFIG.APPS_SCRIPT_URL, {
       method: 'POST',
-      mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(item),
       signal: ctrl ? ctrl.signal : undefined
-    }).then(function () { clearTimeout(t); return true; })
+    }).then(function (res) { return res.json(); })
+      .then(function (j) { clearTimeout(t); return !!(j && j.ok === true); })
       .catch(function () { clearTimeout(t); return false; });
   }
 
